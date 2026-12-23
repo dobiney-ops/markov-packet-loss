@@ -1,0 +1,42 @@
+ONE TRACE AT 1.5 m/s (Sections 4.1 and 4.2, Table 1)
+  P = [[0.9228, 0.0772], [0.7055, 0.2945]]
+  second-order chain, P(next lost | RR, RL, LR, LL) = [0.082  0.2528 0.0187 0.3943]
+                                         data         M0         M1         M2
+  loss rate                            0.0986     0.0986     0.0986     0.0986
+  mean burst length (packets)           1.424      1.109      1.417      1.417
+  mean gap (packets)                    13.02      10.14      12.96      12.96
+  outages of 50 ms or more / hour       475.2        3.0      188.2      387.9
+  P(5 losses in a row)               2.52e-03   9.31e-06   7.41e-04   1.78e-03
+  P(10 losses in a row)              9.00e-05   8.67e-11   1.64e-06   1.70e-05
+  log-likelihood per test packet                 -0.3219    -0.3042    -0.3004
+  BIC on the training half                         64401      60969      60303
+  bursts in the test half: 6923, of which 132 have 5 or more losses and 4 have 10 or more
+  lambda = 0.2173, lambda^3 = 0.0103
+  P^3 = [[0.9024, 0.0976], [0.8922, 0.1078]]
+  rows of P^5 differ by 0.00048
+  data: loss rate 1, 2, 3 packets after a loss = 0.2976, 0.1344, 0.1008; overall 0.0986
+  time without news that is exceeded less than 0.1% of the time (Section 5):
+    data 7 losses in a row, 70 ms
+    M0   3 losses in a row, 30 ms
+    M1   5 losses in a row, 50 ms
+    M2   6 losses in a row, 60 ms
+
+100 NEW TRACES AT EACH SPEED (Section 4.3, Table 2)
+  0.5 m/s, Doppler 4 Hz: loss 0.0989, a 0.0319, b 0.2916, burst data 3.446, 1/b 3.439, lambda 0.6765, lowest BIC M0/M1/M2 [0, 0, 100]
+         exact formula: a 0.0319, b 0.2887, 1/b 3.464, lambda 0.6795
+         loss rate 100 ms after a loss (5.0 cm of movement): 0.0994
+  1.0 m/s, Doppler 8 Hz: loss 0.0987, a 0.0594, b 0.5423, burst data 1.849, 1/b 1.847, lambda 0.3983, lowest BIC M0/M1/M2 [0, 0, 100]
+         exact formula: a 0.0594, b 0.5383, 1/b 1.858, lambda 0.4023
+         loss rate 50 ms after a loss (5.0 cm of movement): 0.0992
+  1.5 m/s, Doppler 12 Hz: loss 0.0987, a 0.0772, b 0.7049, burst data 1.419, 1/b 1.420, lambda 0.2179, lowest BIC M0/M1/M2 [0, 0, 100]
+         exact formula: a 0.0774, b 0.7014, 1/b 1.426, lambda 0.2211
+         loss rate 30 ms after a loss (4.5 cm of movement): 0.0992
+  3.0 m/s, Doppler 24 Hz: loss 0.0989, a 0.0956, b 0.8725, burst data 1.147, 1/b 1.146, lambda 0.0318, lowest BIC M0/M1/M2 [0, 1, 99]
+         exact formula: a 0.0961, b 0.8706, 1/b 1.149, lambda 0.0333
+         loss rate 20 ms after a loss (6.0 cm of movement): 0.1069
+  5.0 m/s, Doppler 40 Hz: loss 0.0989, a 0.0986, b 0.9005, burst data 1.110, 1/b 1.110, lambda 0.0009, lowest BIC M0/M1/M2 [98, 2, 0]
+         exact formula: a 0.0994, b 0.9003, 1/b 1.111, lambda 0.0003
+         loss rate 10 ms after a loss (5.0 cm of movement): 0.0992
+  at 1.5 m/s: outages per hour 448 on average, and between 350 and 600 in 95 of the 100 traces
+  at 1.5 m/s: average P(k losses in a row), k = 1..10: 9.87e-02 2.91e-02 1.13e-02 5.29e-03 2.37e-03 1.12e-03 5.56e-04 2.65e-04 1.27e-04 6.29e-05
+  at 1.5 m/s: average loss rate against the distance moved since a loss: 1.5 cm 0.295, 3.0 cm 0.127, 4.5 cm 0.099, 6.0 cm 0.107, 7.5 cm 0.117, 9.0 cm 0.108, 10.5 cm 0.099, 12.0 cm 0.102
